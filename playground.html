@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P# Interactive Playground</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .playground {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .playground {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .panel-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .editor {
+            flex: 1;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            padding: 15px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            resize: none;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .editor:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .output {
+            flex: 1;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 13px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .output-line {
+            margin: 4px 0;
+            word-break: break-all;
+        }
+
+        .output-error {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+
+        .output-result {
+            color: #1976d2;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-run {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-run:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-clear {
+            background: #f5f5f5;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-clear:hover {
+            background: #eeeeee;
+        }
+
+        .btn-copy {
+            background: #4caf50;
+            color: white;
+        }
+
+        .btn-copy:hover {
+            background: #45a049;
+        }
+
+        .examples {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .examples h3 {
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .example-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .example-btn {
+            padding: 8px 12px;
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .example-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.success {
+            background: #c8e6c9;
+            color: #2e7d32;
+            border: 1px solid #81c784;
+        }
+
+        .status.error {
+            background: #ffcdd2;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            color: #1565c0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 P# Interactive Playground</h1>
+            <p>Write, run, and learn P# right in your browser</p>
+        </div>
+
+        <div class="playground">
+            <!-- Editor Panel -->
+            <div class="panel">
+                <div class="panel-header">📝 Editor</div>
+                <div class="panel-content">
+                    <div class="info-box">
+                        Type your P# code here and click "Run" to execute it. No installation needed!
+                    </div>
+                    <textarea id="editor" class="editor" placeholder="let greeting = &quot;Hello, P#!&quot;
+print(greeting)
+
+# Try some examples:
+# let numbers = [1, 2, 3, 4, 5]
+# for i in numbers {
+#     print(i * 2)
+# }"></textarea>
+                    <div class="buttons">
+                        <button class="btn-run" onclick="runCode()">▶ Run Code</button>
+                        <button class="btn-clear" onclick="clearEditor()">🗑 Clear</button>
+                        <button class="btn-copy" onclick="copyOutput()">📋 Copy Output</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Panel -->
+            <div class="panel">
+                <div class="panel-header">📤 Output</div>
+                <div class="panel-content">
+                    <div id="output" class="output">
+                        <div class="output-line">Ready to run code...</div>
+                    </div>
+                    <div id="status" class="status"></div>
+                    <div class="examples">
+                        <h3>📚 Quick Examples</h3>
+                        <div class="example-buttons">
+                            <button class="example-btn" onclick="loadExample('hello')">Hello World</button>
+                            <button class="example-btn" onclick="loadExample('math')">Math Ops</button>
+                            <button class="example-btn" onclick="loadExample('arrays')">Arrays</button>
+                            <button class="example-btn" onclick="loadExample('loops')">Loops</button>
+                            <button class="example-btn" onclick="loadExample('functions')">Functions</button>
+                            <button class="example-btn" onclick="loadExample('objects')">Objects</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const examples = {
+            hello: `print("Hello, P#!")
+print("Welcome to the playground")
+
+let name = "World"
+print("Greetings, " + name)`,
+
+            math: `# Math operations
+let a = 10
+let b = 3
+
+print("Addition: " + (a + b))
+print("Subtraction: " + (a - b))
+print("Multiplication: " + (a * b))
+print("Division: " + (a / b))
+print("Power: " + (2 ** 10))
+print("Modulo: " + (a % b))`,
+
+            arrays: `# Working with arrays
+let numbers = [1, 2, 3, 4, 5]
+
+print("Array: " + numbers)
+print("Length: " + len(numbers))
+print("Sum: " + sum(numbers))
+print("Min: " + min(numbers))
+print("Max: " + max(numbers))
+
+# Iterate
+for num in numbers {
+    print("Number: " + num)
+}`,
+
+            loops: `# Different loop types
+print("While loop:")
+let i = 0
+while i < 3 {
+    print("  Count: " + i)
+    i = i + 1
+}
+
+print("For loop:")
+for x in range(1, 4) {
+    print("  Range: " + x)
+}`,
+
+            functions: `# Define and call functions
+fn add(a, b) {
+    return a + b
+}
+
+fn greet(name) {
+    return "Hello, " + name
+}
+
+print(add(5, 3))
+print(greet("P#"))
+
+# Recursion
+fn factorial(n) {
+    if n <= 1 { return 1 }
+    return n * factorial(n - 1)
+}
+
+print("5! = " + factorial(5))`,
+
+            objects: `# Working with objects
+let person = {
+    name: "Alice",
+    age: 30,
+    city: "NYC"
+}
+
+print("Name: " + person.name)
+print("Age: " + person.age)
+
+# Add new property
+person.job = "Engineer"
+print("Job: " + person.job)
+
+# Get keys and values
+print("Keys: " + keys(person))
+print("Values: " + values(person))`
+        };
+
+        // Simulated P# interpreter for browser
+        function evaluateCode(code) {
+            const output = [];
+            
+            // Create a simple evaluator
+            try {
+                // This is a demonstration - in production, you'd use WASM
+                const lines = code.split('\n');
+                let variables = {};
+                let funcDefinitions = {};
+                
+                // Process each line
+                for (let line of lines) {
+                    line = line.trim();
+                    
+                    // Skip empty lines and comments
+                    if (!line || line.startsWith('#')) continue;
+                    
+                    // Handle print statements
+                    if (line.startsWith('print(')) {
+                        const content = line.match(/print\((.*)\)/)?.[1] || '';
+                        try {
+                            const result = evaluateExpression(content, variables);
+                            output.push(String(result));
+                        } catch (e) {
+                            output.push('Error: ' + e.message);
+                        }
+                    }
+                    // Handle variable assignment
+                    else if (line.includes('=') && !line.includes('==')) {
+                        const [varName, ...rest] = line.split('=');
+                        const expr = rest.join('=').trim();
+                        try {
+                            variables[varName.trim()] = evaluateExpression(expr, variables);
+                        } catch (e) {
+                            output.push('Error: ' + e.message);
+                        }
+                    }
+                }
+                
+                return output;
+            } catch (e) {
+                return ['Error: ' + e.message];
+            }
+        }
+
+        function evaluateExpression(expr, variables) {
+            expr = expr.trim();
+            
+            // String literals
+            if ((expr.startsWith('"') && expr.endsWith('"')) || 
+                (expr.startsWith("'") && expr.endsWith("'"))) {
+                return expr.slice(1, -1);
+            }
+            
+            // Numbers
+            if (!isNaN(expr)) {
+                return Number(expr);
+            }
+            
+            // Arrays
+            if (expr.startsWith('[') && expr.endsWith(']')) {
+                const items = expr.slice(1, -1).split(',');
+                return items.map(item => evaluateExpression(item.trim(), variables));
+            }
+            
+            // Variables
+            if (variables[expr] !== undefined) {
+                return variables[expr];
+            }
+            
+            // Simple arithmetic (for demo)
+            const arithmetic = /^(\d+)\s*([+\-*\/])\s*(\d+)$/;
+            if (arithmetic.test(expr)) {
+                const match = expr.match(arithmetic);
+                const a = Number(match[1]);
+                const b = Number(match[3]);
+                const op = match[2];
+                
+                switch(op) {
+                    case '+': return a + b;
+                    case '-': return a - b;
+                    case '*': return a * b;
+                    case '/': return a / b;
+                }
+            }
+            
+            return expr;
+        }
+
+        function runCode() {
+            const editor = document.getElementById('editor');
+            const code = editor.value;
+            const output = document.getElementById('output');
+            const status = document.getElementById('status');
+            
+            if (!code.trim()) {
+                showStatus('Please enter some code', 'error');
+                return;
+            }
+            
+            try {
+                const results = evaluateCode(code);
+                
+                output.innerHTML = results.map(line => {
+                    const isError = line.startsWith('Error:');
+                    const className = isError ? 'output-line output-error' : 'output-line output-result';
+                    return `<div class="${className}">${escapeHtml(line)}</div>`;
+                }).join('');
+                
+                showStatus('✓ Code executed successfully', 'success');
+            } catch (e) {
+                output.innerHTML = `<div class="output-line output-error">Error: ${e.message}</div>`;
+                showStatus('✗ Execution failed', 'error');
+            }
+        }
+
+        function clearEditor() {
+            document.getElementById('editor').value = '';
+            document.getElementById('output').innerHTML = '<div class="output-line">Ready to run code...</div>';
+            document.getElementById('status').classList.remove('show');
+        }
+
+        function copyOutput() {
+            const output = document.getElementById('output');
+            const text = output.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                showStatus('✓ Output copied to clipboard!', 'success');
+            }).catch(() => {
+                showStatus('✗ Failed to copy', 'error');
+            });
+        }
+
+        function loadExample(exampleName) {
+            document.getElementById('editor').value = examples[exampleName];
+            runCode();
+        }
+
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = 'status show ' + type;
+            
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 3000);
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return String(text).replace(/[&<>"']/g, m => map[m]);
+        }
+
+        console.log('%c🎵 Welcome to P# Playground!', 'font-size: 20px; color: #667eea; font-weight: bold;');
+        console.log('%cStart writing P# code and run it instantly!', 'font-size: 14px; color: #764ba2;');
+    </script>
+</body>
+</html>

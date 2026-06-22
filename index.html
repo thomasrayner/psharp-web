@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P# - The Joy of Shell Scripting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #FFD700;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.95);
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #333;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .features {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #667eea;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .code-showcase {
+            background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+            padding: 80px 20px;
+            color: white;
+        }
+
+        .code-showcase-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .code-showcase h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .code-showcase p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        pre {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        code {
+            color: #4ec9b0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .keyword { color: #569cd6; }
+        .string { color: #ce9178; }
+        .function { color: #dcdcaa; }
+        .number { color: #b5cea8; }
+
+        .comparison {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .comparison-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-table th {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .check { color: #4caf50; font-weight: bold; }
+        .cross { color: #f44336; font-weight: bold; }
+
+        .editors {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 20px;
+            color: white;
+        }
+
+        .editors-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .editors-title {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+        }
+
+        .editors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .editor-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .editor-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: white;
+        }
+
+        .editor-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .editor-card h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .editor-card p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .stats {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #FFD700;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .joy-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 18px; }
+            nav ul { gap: 15px; }
+            .code-showcase-container {
+                grid-template-columns: 1fr;
+            }
+            .cta-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🎵 <span>P#</span></div>
+            <ul>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#editors">Editors</a></li>
+                <li><a href="#comparison">vs PowerShell</a></li>
+                <li><a href="#stats">Stats</a></li>
+                <li><a href="https://github.com/thomasrayner/psharp">GitHub</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>✨ P# ✨</h1>
+        <p>The Joy of Shell Scripting</p>
+        <p style="font-size: 18px; color: rgba(255, 255, 255, 0.8);">Finally. Shell scripting done right.</p>
+        <div class="joy-badge">💎 100% JOY 💎</div>
+        <div class="cta-buttons">
+            <a href="https://github.com/thomasrayner/psharp" class="btn btn-primary">Get Started</a>
+            <a href="https://github.com/thomasrayner/psharp/blob/master/README.md" class="btn btn-secondary">Learn More</a>
+        </div>
+    </div>
+
+    <div class="features" id="features">
+        <div class="features-container">
+            <h2 class="section-title">Why You'll Love P#</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Clean Syntax</h3>
+                    <p>No ugly $ sigils. No cryptic {}. Just beautiful, Python-like code that makes sense.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Blazing Fast</h3>
+                    <p>Built in Rust. Compiled to native code. Orders of magnitude faster than PowerShell.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3>40+ Built-ins</h3>
+                    <p>Complete standard library for strings, arrays, math, I/O, and system operations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>IDE Magic</h3>
+                    <p>Full LSP support. VSCode and Neovim plugins. Auto-completion, hover docs, everything.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Real Features</h3>
+                    <p>Functions, closures, arrays, objects, pipes. Everything a modern language needs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">😍</div>
+                    <h3>Pure Joy</h3>
+                    <p>Finally, shell scripting that doesn't make you want to scream. It's actually fun.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="code-showcase">
+        <div class="code-showcase-container">
+            <div>
+                <h2>Clean Code</h2>
+                <p>Write elegant, readable shell scripts that actually make sense.</p>
+                <p>No more wrestling with confusing syntax. Just pure, beautiful logic.</p>
+            </div>
+            <pre><code><span class="keyword">let</span> numbers = [1, 2, 3, 4, 5]
+<span class="keyword">let</span> doubled = []
+
+<span class="keyword">for</span> num <span class="keyword">in</span> numbers {
+    <span class="function">print</span>(num * 2)
+}
+
+<span class="keyword">fn</span> <span class="function">factorial</span>(n) {
+    <span class="keyword">if</span> n &lt;= 1 { <span class="keyword">return</span> 1 }
+    <span class="keyword">return</span> n * <span class="function">factorial</span>(n - 1)
+}
+
+<span class="function">print</span>(<span class="function">factorial</span>(5))</code></pre>
+        </div>
+    </div>
+
+    <div class="comparison" id="comparison">
+        <div class="comparison-container">
+            <h2 class="section-title">P# vs PowerShell</h2>
+            <table class="comparison-table">
+                <tr>
+                    <th>Feature</th>
+                    <th>PowerShell</th>
+                    <th>P#</th>
+                </tr>
+                <tr>
+                    <td>Syntax Clarity</td>
+                    <td><span class="cross">✗ Complex</span></td>
+                    <td><span class="check">✓ Clean</span></td>
+                </tr>
+                <tr>
+                    <td>Variable Syntax</td>
+                    <td><span class="cross">✗ $ugly_sigils</span></td>
+                    <td><span class="check">✓ clean_names</span></td>
+                </tr>
+                <tr>
+                    <td>Learning Curve</td>
+                    <td><span class="cross">✗ Very Steep</span></td>
+                    <td><span class="check">✓ Gentle</span></td>
+                </tr>
+                <tr>
+                    <td>Performance</td>
+                    <td><span class="cross">✗ Moderate</span></td>
+                    <td><span class="check">✓ Blazing</span></td>
+                </tr>
+                <tr>
+                    <td>Memory Safety</td>
+                    <td><span class="cross">✗ Not Guaranteed</span></td>
+                    <td><span class="check">✓ Guaranteed</span></td>
+                </tr>
+                <tr>
+                    <td>Type System</td>
+                    <td><span class="cross">✗ Weak/Confusing</span></td>
+                    <td><span class="check">✓ Strong/Clear</span></td>
+                </tr>
+                <tr>
+                    <td>First-class Piping</td>
+                    <td><span class="cross">✗ Object-based</span></td>
+                    <td><span class="check">✓ Value-based</span></td>
+                </tr>
+                <tr>
+                    <td>Code Readability</td>
+                    <td><span class="cross">✗ Verbose</span></td>
+                    <td><span class="check">✓ Concise</span></td>
+                </tr>
+                <tr>
+                    <td>IDE Support</td>
+                    <td><span class="cross">✗ Limited</span></td>
+                    <td><span class="check">✓ Full LSP</span></td>
+                </tr>
+                <tr>
+                    <td>Fun Factor</td>
+                    <td><span class="cross">✗ 😤 Frustrating</span></td>
+                    <td><span class="check">✓ 😍 Joyful</span></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="editors" id="editors">
+        <div class="editors-container">
+            <h2 class="editors-title">Works Everywhere You Code</h2>
+            <div class="editors-grid">
+                <div class="editor-card">
+                    <div class="editor-icon">🔵</div>
+                    <h3>VSCode</h3>
+                    <p>Professional extension. Full IDE integration. One-key execution.</p>
+                </div>
+                <div class="editor-card">
+                    <div class="editor-icon">💜</div>
+                    <h3>Neovim</h3>
+                    <p>Complete Lua plugin. Terminal-native. For the keyboard warriors.</p>
+                </div>
+                <div class="editor-card">
+                    <div class="editor-icon">📡</div>
+                    <h3>LSP Protocol</h3>
+                    <p>Standard LSP support means any LSP-compatible editor works.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats" id="stats">
+        <div class="stats-container">
+            <h2 class="section-title">By The Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">3,500+</div>
+                    <div class="stat-label">Lines of Code</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">40+</div>
+                    <div class="stat-label">Built-in Functions</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">GitHub Repos</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Editor Plugins</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Memory Safe</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Joy Units</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2>Ready to Experience Pure Joy?</h2>
+        <p>Stop suffering with PowerShell. Start enjoying P#.</p>
+        <div class="cta-buttons">
+            <a href="https://github.com/thomasrayner/psharp" class="btn btn-primary">Get P# Now</a>
+            <a href="https://github.com/thomasrayner/psharp/blob/master/README.md" class="btn btn-secondary">Full Documentation</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>P# Projects</h3>
+                <ul>
+                    <li><a href="https://github.com/thomasrayner/psharp">Language</a></li>
+                    <li><a href="https://github.com/thomasrayner/psharp-lsp">Language Server</a></li>
+                    <li><a href="https://github.com/thomasrayner/psharp-vscode">VSCode</a></li>
+                    <li><a href="https://github.com/thomasrayner/psharp-nvim">Neovim</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://github.com/thomasrayner/psharp#readme">Documentation</a></li>
+                    <li><a href="https://github.com/thomasrayner/psharp/tree/master/examples">Examples</a></li>
+                    <li><a href="https://github.com/thomasrayner/psharp/issues">Issues</a></li>
+                    <li><a href="https://github.com/thomasrayner/psharp/discussions">Discussions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Community</h3>
+                <ul>
+                    <li><a href="https://github.com/thomasrayner">GitHub</a></li>
+                    <li><a href="https://github.com/thomasrayner/psharp/stargazers">Star on GitHub</a></li>
+                    <li><a href="https://github.com/thomasrayner/psharp/fork">Fork & Contribute</a></li>
+                    <li><a href="https://github.com/thomasrayner/psharp/issues/new">Share Ideas</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>🎵 P# - The Joy of Shell Scripting 🎵</p>
+            <p style="margin-top: 10px;">Made with ❤️ by Thomas Rayner</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add some joy with console message
+        console.log('%c🎵 Welcome to P# 🎵', 'font-size: 20px; color: #667eea; font-weight: bold;');
+        console.log('%cThe joy of shell scripting awaits!', 'font-size: 16px; color: #764ba2;');
+        console.log('%cGitHub: https://github.com/thomasrayner/psharp', 'font-size: 14px; color: #FFD700;');
+    </script>
+</body>
+</html>

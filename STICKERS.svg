@@ -1,0 +1,402 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1400">
+  <!-- STICKER PACK: P# Badges, Stickers & Graphics -->
+  
+  <!-- Background for organization -->
+  <defs>
+    <style>
+      .badge-text { font-family: Arial, sans-serif; font-weight: bold; text-anchor: middle; }
+      .badge-small { font-size: 12px; }
+      .badge-large { font-size: 14px; }
+      .brand-gradient { fill: url(#brandGradient); }
+      .brand-gradient-alt { fill: url(#brandGradientAlt); }
+      .success-gradient { fill: url(#successGradient); }
+    </style>
+    
+    <linearGradient id="brandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="brandGradientAlt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff6b9d;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="successGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4caf50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#45a049;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- STICKER 1: Made with P# Badge -->
+  <g id="sticker-1">
+    <circle cx="100" cy="100" r="85" class="brand-gradient" opacity="0.1"/>
+    <circle cx="100" cy="100" r="80" fill="white" stroke="#667eea" stroke-width="3"/>
+    
+    <!-- Musical note -->
+    <path d="M 85 70 L 85 110 Q 85 120 75 120 Q 65 120 65 110 Q 65 100 75 100 Q 85 100 85 110" fill="#667eea"/>
+    <rect x="85" y="55" width="3" height="55" fill="#667eea"/>
+    
+    <!-- Text -->
+    <text x="100" y="135" class="badge-text badge-small" fill="#333">Made with P#</text>
+  </g>
+  
+  <!-- STICKER 2: First Hello -->
+  <g id="sticker-2">
+    <circle cx="280" cy="100" r="85" fill="#c8e6c9" opacity="0.3"/>
+    <circle cx="280" cy="100" r="80" fill="white" stroke="#4caf50" stroke-width="3"/>
+    
+    <!-- Checkmark -->
+    <path d="M 260 95 L 275 110 L 305 75" stroke="#4caf50" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Text -->
+    <text x="280" y="135" class="badge-text badge-small" fill="#333">First Hello</text>
+    <text x="280" y="148" class="badge-text" style="font-size: 10px; fill: #4caf50;">+5 XP</text>
+  </g>
+  
+  <!-- STICKER 3: Function Founder -->
+  <g id="sticker-3">
+    <circle cx="460" cy="100" r="85" fill="#e1bee7" opacity="0.3"/>
+    <circle cx="460" cy="100" r="80" fill="white" stroke="#764ba2" stroke-width="3"/>
+    
+    <!-- Function block icon -->
+    <rect x="440" y="75" width="40" height="50" rx="4" fill="none" stroke="#764ba2" stroke-width="2"/>
+    <text x="460" y="105" class="badge-text" style="font-size: 20px; fill: #764ba2;">ƒ</text>
+    
+    <!-- Text -->
+    <text x="460" y="135" class="badge-text badge-small" fill="#333">Function Founder</text>
+    <text x="460" y="148" class="badge-text" style="font-size: 10px; fill: #764ba2;">+25 XP</text>
+  </g>
+  
+  <!-- STICKER 4: Code Joy -->
+  <g id="sticker-4">
+    <circle cx="640" cy="100" r="85" fill="#fff3e0" opacity="0.3"/>
+    <circle cx="640" cy="100" r="80" fill="white" stroke="#ff9800" stroke-width="3"/>
+    
+    <!-- Heart with code brackets -->
+    <text x="640" y="105" class="badge-text" style="font-size: 28px;">❤</text>
+    
+    <!-- Text -->
+    <text x="640" y="135" class="badge-text badge-small" fill="#333">Code Joy</text>
+  </g>
+  
+  <!-- STICKER 5: Joy Level 🔥 (1 Star) -->
+  <g id="sticker-5">
+    <circle cx="820" cy="100" r="85" fill="#ffe0b2" opacity="0.3"/>
+    <circle cx="820" cy="100" r="80" fill="white" stroke="#ff9800" stroke-width="3"/>
+    
+    <!-- One star -->
+    <text x="820" y="110" class="badge-text" style="font-size: 32px; color: #ffd700;">⭐</text>
+    
+    <!-- Text -->
+    <text x="820" y="135" class="badge-text" style="font-size: 11px; fill: #333;">Joy Level</text>
+    <text x="820" y="148" class="badge-text" style="font-size: 10px; fill: #ff9800;">🔥</text>
+  </g>
+  
+  <!-- STICKER 6: P# Certified -->
+  <g id="sticker-6">
+    <circle cx="1000" cy="100" r="85" fill="#c8e6c9" opacity="0.3"/>
+    <circle cx="1000" cy="100" r="80" fill="white" stroke="#4caf50" stroke-width="3"/>
+    
+    <!-- Ribbon/Certification badge -->
+    <path d="M 1000 55 L 1015 75 L 1025 60 L 1020 85 L 1035 95 L 1010 95 L 1010 120 L 1000 105 L 990 120 L 990 95 L 965 95 L 980 85 L 975 60 L 985 75 Z" fill="#4caf50"/>
+    
+    <!-- Text -->
+    <text x="1000" y="135" class="badge-text badge-small" fill="#333">P# Certified</text>
+  </g>
+  
+  <!-- ===== SECOND ROW: More Badges ===== -->
+  
+  <!-- STICKER 7: Data Legend -->
+  <g id="sticker-7">
+    <circle cx="100" cy="280" r="85" fill="#e3f2fd" opacity="0.3"/>
+    <circle cx="100" cy="280" r="80" fill="white" stroke="#1976d2" stroke-width="3"/>
+    
+    <!-- Database icon -->
+    <ellipse cx="100" cy="255" rx="20" ry="10" fill="none" stroke="#1976d2" stroke-width="2"/>
+    <line x1="80" y1="255" x2="80" y2="285" stroke="#1976d2" stroke-width="2"/>
+    <line x1="120" y1="255" x2="120" y2="285" stroke="#1976d2" stroke-width="2"/>
+    <ellipse cx="100" cy="285" rx="20" ry="10" fill="none" stroke="#1976d2" stroke-width="2"/>
+    
+    <!-- Text -->
+    <text x="100" y="315" class="badge-text badge-small" fill="#333">Data Legend</text>
+    <text x="100" y="328" class="badge-text" style="font-size: 10px; fill: #1976d2;">+40 XP</text>
+  </g>
+  
+  <!-- STICKER 8: Recursion Ranger -->
+  <g id="sticker-8">
+    <circle cx="280" cy="280" r="85" fill="#f3e5f5" opacity="0.3"/>
+    <circle cx="280" cy="280" r="80" fill="white" stroke="#9c27b0" stroke-width="3"/>
+    
+    <!-- Nested dolls concept (Russian dolls) -->
+    <rect x="270" y="255" width="20" height="30" rx="2" fill="none" stroke="#9c27b0" stroke-width="2"/>
+    <rect x="275" y="260" width="10" height="20" rx="2" fill="none" stroke="#9c27b0" stroke-width="2"/>
+    
+    <!-- Text -->
+    <text x="280" y="315" class="badge-text badge-small" fill="#333">Recursion Ranger</text>
+    <text x="280" y="328" class="badge-text" style="font-size: 10px; fill: #9c27b0;">+35 XP</text>
+  </g>
+  
+  <!-- STICKER 9: Array Artist -->
+  <g id="sticker-9">
+    <circle cx="460" cy="280" r="85" fill="#fce4ec" opacity="0.3"/>
+    <circle cx="460" cy="280" r="80" fill="white" stroke="#e91e63" stroke-width="3"/>
+    
+    <!-- Array boxes [1,2,3,4] -->
+    <rect x="445" y="265" width="10" height="15" fill="#ff6b9d"/>
+    <rect x="460" y="265" width="10" height="15" fill="#ec407a"/>
+    <rect x="475" y="265" width="10" height="15" fill="#e91e63"/>
+    <rect x="445" y="285" width="40" height="2" fill="#e91e63"/>
+    
+    <!-- Text -->
+    <text x="460" y="315" class="badge-text badge-small" fill="#333">Array Artist</text>
+    <text x="460" y="328" class="badge-text" style="font-size: 10px; fill: #e91e63;">+15 XP</text>
+  </g>
+  
+  <!-- STICKER 10: Community Contributor -->
+  <g id="sticker-10">
+    <circle cx="640" cy="280" r="85" fill="#e0f2f1" opacity="0.3"/>
+    <circle cx="640" cy="280" r="80" fill="white" stroke="#009688" stroke-width="3"/>
+    
+    <!-- Speech bubbles -->
+    <circle cx="630" cy="260" r="12" fill="none" stroke="#009688" stroke-width="2"/>
+    <circle cx="655" cy="275" r="12" fill="none" stroke="#009688" stroke-width="2"/>
+    <path d="M 650 265 L 650 283 L 645 278 Z" fill="#009688"/>
+    
+    <!-- Text -->
+    <text x="640" y="315" class="badge-text badge-small" fill="#333">Contributor</text>
+    <text x="640" y="328" class="badge-text" style="font-size: 10px; fill: #009688;">+50 XP</text>
+  </g>
+  
+  <!-- STICKER 11: Open Source Star -->
+  <g id="sticker-11">
+    <circle cx="820" cy="280" r="85" fill="#fff9c4" opacity="0.3"/>
+    <circle cx="820" cy="280" r="80" fill="white" stroke="#fbc02d" stroke-width="3"/>
+    
+    <!-- Star -->
+    <polygon points="820,250 830,270 851,270 835,283 842,305 820,290 798,305 805,283 789,270 810,270" 
+             fill="#fbc02d"/>
+    
+    <!-- Text -->
+    <text x="820" y="315" class="badge-text badge-small" fill="#333">Open Source Star</text>
+    <text x="820" y="328" class="badge-text" style="font-size: 10px; fill: #fbc02d;">+75 XP</text>
+  </g>
+  
+  <!-- STICKER 12: Joy Champion (Special) -->
+  <g id="sticker-12">
+    <circle cx="1000" cy="280" r="85" fill="#ffebee" opacity="0.3"/>
+    <circle cx="1000" cy="280" r="80" fill="white" stroke="#d32f2f" stroke-width="3"/>
+    
+    <!-- Crown -->
+    <path d="M 985 265 L 990 250 L 1000 260 L 1010 250 L 1015 265" fill="#d32f2f"/>
+    <line x1="985" y1="265" x2="1015" y2="265" stroke="#d32f2f" stroke-width="2"/>
+    <!-- Heart in center -->
+    <text x="1000" y="285" style="font-size: 20px; text-anchor: middle;">❤</text>
+    
+    <!-- Text -->
+    <text x="1000" y="315" class="badge-text badge-small" fill="#333">Joy Champion</text>
+    <text x="1000" y="328" class="badge-text" style="font-size: 9px; fill: #d32f2f;">SPECIAL</text>
+  </g>
+  
+  <!-- ===== THIRD ROW: Sticker Pack Elements ===== -->
+  
+  <!-- STICKER 13: P# Logo with Harmony (Large) -->
+  <g id="sticker-13">
+    <defs>
+      <filter id="shadow">
+        <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+      </filter>
+    </defs>
+    
+    <!-- Background circle -->
+    <circle cx="100" cy="460" r="90" class="brand-gradient" opacity="0.15"/>
+    <circle cx="100" cy="460" r="85" fill="white" stroke="#667eea" stroke-width="4" filter="url(#shadow)"/>
+    
+    <!-- Musical note (Harmony mascot) -->
+    <!-- Note head -->
+    <ellipse cx="85" cy="425" rx="12" ry="14" fill="#667eea"/>
+    <!-- Stem -->
+    <line x1="97" y1="425" x2="97" y2="390" stroke="#667eea" stroke-width="3"/>
+    <!-- Flag -->
+    <path d="M 97 390 Q 110 395 110 405" fill="none" stroke="#667eea" stroke-width="3" stroke-linecap="round"/>
+    
+    <!-- Eyes -->
+    <circle cx="78" cy="428" r="2" fill="#667eea"/>
+    <circle cx="92" cy="428" r="2" fill="#667eea"/>
+    
+    <!-- Smile -->
+    <path d="M 78 435 Q 85 438 92 435" stroke="#667eea" stroke-width="2" fill="none" stroke-linecap="round"/>
+    
+    <!-- Arms -->
+    <line x1="72" y1="432" x2="60" y2="425" stroke="#667eea" stroke-width="2" stroke-linecap="round"/>
+    <line x1="98" y1="432" x2="110" y2="425" stroke="#667eea" stroke-width="2" stroke-linecap="round"/>
+    
+    <!-- Text -->
+    <text x="100" y="485" class="badge-text" style="font-size: 16px; fill: #333;">P#</text>
+    <text x="100" y="505" class="badge-text" style="font-size: 10px; fill: #667eea;">The Joy of Scripting</text>
+  </g>
+  
+  <!-- STICKER 14: Ribbon Banner "Speed Coded" -->
+  <g id="sticker-14">
+    <!-- Ribbon background -->
+    <path d="M 260 420 L 340 420 L 340 500 L 260 500 Z" fill="white" stroke="#667eea" stroke-width="2" rx="8"/>
+    
+    <!-- Lightning bolt (speed icon) -->
+    <path d="M 300 440 L 305 455 L 298 455 L 310 475 L 290 460 L 298 460 Z" fill="#ffc107" stroke="#ff9800" stroke-width="1"/>
+    
+    <!-- Text -->
+    <text x="300" y="493" class="badge-text" style="font-size: 11px; fill: #333;">Speed Coded</text>
+  </g>
+  
+  <!-- STICKER 15: "Tutorial Master" Banner -->
+  <g id="sticker-15">
+    <!-- Ribbon background -->
+    <path d="M 440 420 L 520 420 L 520 500 L 440 500 Z" fill="white" stroke="#764ba2" stroke-width="2" rx="8"/>
+    
+    <!-- Book/education icon -->
+    <path d="M 475 435 L 475 470 M 475 435 L 485 440 L 485 465 L 475 470" fill="none" stroke="#764ba2" stroke-width="2"/>
+    <line x1="477" y1="441" x2="483" y2="444" stroke="#764ba2" stroke-width="1"/>
+    <line x1="477" y1="448" x2="483" y2="451" stroke="#764ba2" stroke-width="1"/>
+    
+    <!-- Text -->
+    <text x="480" y="493" class="badge-text" style="font-size: 11px; fill: #333;">Tutorial Master</text>
+  </g>
+  
+  <!-- STICKER 16: Error Handler Shield -->
+  <g id="sticker-16">
+    <!-- Shield shape -->
+    <path d="M 620 430 L 640 420 L 660 430 L 660 455 Q 640 475 640 475 Q 620 455 620 455 Z" fill="white" stroke="#4caf50" stroke-width="2"/>
+    
+    <!-- Shield icon details -->
+    <circle cx="640" cy="445" r="8" fill="none" stroke="#4caf50" stroke-width="1.5"/>
+    <line x1="636" y1="445" x2="644" y2="445" stroke="#4caf50" stroke-width="1.5"/>
+    
+    <!-- Text -->
+    <text x="640" y="495" class="badge-text" style="font-size: 11px; fill: #333;">Error Handler</text>
+  </g>
+  
+  <!-- STICKER 17: Integration Master Chain -->
+  <g id="sticker-17">
+    <!-- Chain links -->
+    <rect x="800" y="430" width="12" height="18" rx="2" fill="none" stroke="#1976d2" stroke-width="2"/>
+    <rect x="815" y="430" width="12" height="18" rx="2" fill="none" stroke="#1976d2" stroke-width="2"/>
+    <rect x="830" y="430" width="12" height="18" rx="2" fill="none" stroke="#1976d2" stroke-width="2"/>
+    
+    <!-- Connection lines -->
+    <line x1="812" y1="439" x2="815" y2="439" stroke="#1976d2" stroke-width="2"/>
+    <line x1="827" y1="439" x2="830" y2="439" stroke="#1976d2" stroke-width="2"/>
+    
+    <!-- Text -->
+    <text x="820" y="495" class="badge-text" style="font-size: 11px; fill: #333;">Integration Master</text>
+  </g>
+  
+  <!-- STICKER 18: Mentor Master Heart -->
+  <g id="sticker-18">
+    <!-- Background circle -->
+    <circle cx="980" cy="460" r="35" fill="#ffebee" opacity="0.5" stroke="#d32f2f" stroke-width="1.5"/>
+    
+    <!-- Heart -->
+    <path d="M 975 445 C 975 440 978 437 982 437 C 985 437 988 440 990 444 C 992 440 995 437 998 437 C 1002 437 1005 440 1005 445 C 1005 445 1005 455 990 465 C 975 455 975 445 975 445 Z" fill="#e91e63"/>
+    
+    <!-- Handshake detail -->
+    <circle cx="990" cy="450" r="3" fill="#fff"/>
+    
+    <!-- Text -->
+    <text x="980" y="495" class="badge-text" style="font-size: 11px; fill: #333;">Mentor Master</text>
+  </g>
+  
+  <!-- ===== FOURTH ROW: Downloadable Assets ===== -->
+  
+  <!-- ASSET 1: "Made with P#" Full-Width Banner -->
+  <g id="asset-1">
+    <rect x="50" y="550" width="1100" height="100" rx="12" class="brand-gradient" opacity="0.1" stroke="#667eea" stroke-width="2"/>
+    
+    <!-- Musical note -->
+    <text x="100" y="630" style="font-size: 50px; text-anchor: middle;">🎵</text>
+    
+    <!-- Text -->
+    <text x="600" y="600" class="badge-text" style="font-size: 24px; fill: #667eea;">Made with P#</text>
+    <text x="600" y="625" class="badge-text" style="font-size: 12px; fill: #764ba2;">The Joy of Shell Scripting</text>
+    
+    <!-- Right side info -->
+    <text x="1100" y="580" class="badge-text" style="font-size: 10px; fill: #999; text-anchor: end;">Download at psharp.dev/badges</text>
+  </g>
+  
+  <!-- ASSET 2: Social Media Share Card Background -->
+  <g id="asset-2">
+    <defs>
+      <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="10" cy="10" r="1" fill="#667eea" opacity="0.1"/>
+      </pattern>
+    </defs>
+    
+    <rect x="50" y="700" width="1100" height="150" rx="12" class="brand-gradient"/>
+    <rect x="50" y="700" width="1100" height="150" rx="12" fill="url(#dots)"/>
+    
+    <!-- Text area -->
+    <text x="600" y="740" class="badge-text" style="font-size: 28px; fill: white;">I'm Learning P#!</text>
+    <text x="600" y="770" class="badge-text" style="font-size: 14px; fill: rgba(255,255,255,0.9);">Join thousands of developers discovering the joy of scripting</text>
+    <text x="600" y="795" class="badge-text" style="font-size: 12px; fill: rgba(255,255,255,0.8);">github.com/thomasrayner/psharp</text>
+    
+    <!-- Corner decoration -->
+    <text x="1070" y="760" style="font-size: 60px; opacity: 0.2;">🎵</text>
+  </g>
+  
+  <!-- ASSET 3: Achievement System Overview -->
+  <g id="asset-3">
+    <rect x="50" y="900" width="1100" height="120" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
+    
+    <!-- Title -->
+    <text x="70" y="925" class="badge-text" style="font-size: 14px; fill: #333;">Achievement Levels</text>
+    
+    <!-- Level indicators -->
+    <g id="level-1">
+      <circle cx="140" cy="970" r="18" fill="#4caf50"/>
+      <text x="140" y="975" class="badge-text" style="font-size: 12px; fill: white;">L1</text>
+      <text x="140" y="1000" class="badge-text" style="font-size: 10px; fill: #666;">Newcomer</text>
+    </g>
+    
+    <g id="level-2">
+      <circle cx="280" cy="970" r="18" fill="#1976d2"/>
+      <text x="280" y="975" class="badge-text" style="font-size: 12px; fill: white;">L2</text>
+      <text x="280" y="1000" class="badge-text" style="font-size: 10px; fill: #666;">Developer</text>
+    </g>
+    
+    <g id="level-3">
+      <circle cx="420" cy="970" r="18" fill="#764ba2"/>
+      <text x="420" y="975" class="badge-text" style="font-size: 12px; fill: white;">L3</text>
+      <text x="420" y="1000" class="badge-text" style="font-size: 10px; fill: #666;">Expert</text>
+    </g>
+    
+    <g id="level-4">
+      <circle cx="560" cy="970" r="18" fill="#fbc02d"/>
+      <text x="560" y="975" class="badge-text" style="font-size: 12px; fill: white;">L4</text>
+      <text x="560" y="1000" class="badge-text" style="font-size: 10px; fill: #666;">Master</text>
+    </g>
+    
+    <g id="level-5">
+      <circle cx="700" cy="970" r="18" fill="url(#brandGradient)"/>
+      <text x="700" y="975" class="badge-text" style="font-size: 12px; fill: white;">L5</text>
+      <text x="700" y="1000" class="badge-text" style="font-size: 10px; fill: #666;">Legend</text>
+    </g>
+    
+    <!-- Right side info -->
+    <text x="900" y="930" class="badge-text" style="font-size: 10px; fill: #999;">Earn achievements and level up</text>
+    <text x="900" y="950" style="font-size: 9px; fill: #666;">Each level unlocks new badges and XP rewards</text>
+    <text x="900" y="970" style="font-size: 9px; fill: #666;">Share achievements with your GitHub profile</text>
+    <text x="900" y="990" style="font-size: 9px; fill: #666;">Climb the leaderboard (optional participation)</text>
+  </g>
+  
+  <!-- FOOTER / Reference -->
+  <g id="footer">
+    <text x="600" y="1090" class="badge-text" style="font-size: 12px; fill: #999; text-anchor: middle;">
+      P# Badge & Sticker Pack - SVG Format - Ready for Download & Sharing
+    </text>
+    <text x="600" y="1110" class="badge-text" style="font-size: 10px; fill: #ccc; text-anchor: middle;">
+      Use in README files, social media, documentation, and more
+    </text>
+    <text x="600" y="1130" class="badge-text" style="font-size: 10px; fill: #ddd; text-anchor: middle;">
+      Brand Guidelines: github.com/thomasrayner/psharp-web/BRANDING.md
+    </text>
+  </g>
+</svg>
